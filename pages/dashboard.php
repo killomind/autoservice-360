@@ -7,14 +7,14 @@ $month = substr(date('Y-m'), 0, 7);
 
 $my = scoped_orders($u);
 $total = count($my);
-$todayCount = count(array_filter($my, fn($o) => $o['date'] === $today));
-$inWork = count(array_filter($my, fn($o) => in_array($o['status'], ['diagnostics', 'work'], true)));
+$todayCount = count(array_filter($my, function ($o) use ($today) { return $o['date'] === $today; }));
+$inWork = count(array_filter($my, function ($o) { return in_array($o['status'], ['diagnostics', 'work'], true); }));
 $revenue = 0;
 foreach ($my as $o) {
   if ($o['status'] !== 'cancelled' && substr($o['date'], 0, 7) === $month) $revenue += $o['total'];
 }
 
-usort($my, fn($a, $b) => strcmp($b['created_at'], $a['created_at']));
+usort($my, function ($a, $b) { return strcmp($b['created_at'], $a['created_at']); });
 $recent = array_slice($my, 0, 8);
 ?>
 <div class="cards">
@@ -48,7 +48,7 @@ $recent = array_slice($my, 0, 8);
 </div>
 
 <?php if (in_array($role, ['advisor', 'manager', 'admin'], true)): ?>
-  <?php $low = array_values(array_filter(db_all('parts'), fn($p) => (int)$p['qty'] < (int)$p['min_qty'])); ?>
+  <?php $low = array_values(array_filter(db_all('parts'), function ($p) { return (int)$p['qty'] < (int)$p['min_qty']; })); ?>
   <div class="panel">
     <h2>Склад: детали ниже минимума</h2>
     <?php if (!$low): ?>
@@ -71,7 +71,7 @@ $recent = array_slice($my, 0, 8);
 <?php endif; ?>
 
 <?php if ($role !== 'client'): ?>
-  <?php $todayOrders = array_values(array_filter($orders, fn($o) => $o['date'] === $today && in_array($o['status'], ['new', 'confirmed'], true))); ?>
+  <?php $todayOrders = array_values(array_filter($orders, function ($o) use ($today) { return $o['date'] === $today && in_array($o['status'], ['new', 'confirmed'], true); })); ?>
   <div class="panel">
     <h2>Записи на сегодня</h2>
     <?php if (!$todayOrders): ?>

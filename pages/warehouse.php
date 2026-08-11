@@ -5,7 +5,7 @@ if (!$branch) $branch = (int)$u['branch_id'];
 if (!$branch) $branch = 1;
 
 $branches = db_all('branches');
-$parts = array_values(array_filter(db_all('parts'), fn($p) => (int)$p['branch_id'] === $branch));
+$parts = array_values(array_filter(db_all('parts'), function ($p) use ($branch) { return (int)$p['branch_id'] === $branch; }));
 $movements = db_all('movements');
 $recentMov = array_slice(array_reverse($movements), 0, 8);
 ?>

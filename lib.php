@@ -199,16 +199,16 @@ function scoped_orders($u)
 {
   $orders = db_all('orders');
   $role = $u['role'];
-  if ($role === 'client') return array_values(array_filter($orders, fn($o) => (int)$o['client_id'] === DEMO_CLIENT_ID));
-  if ($role === 'mechanic') return array_values(array_filter($orders, fn($o) => (int)$o['mechanic_id'] === (int)$u['id']));
-  if ($role === 'manager') return array_values(array_filter($orders, fn($o) => (int)$o['branch_id'] === (int)$u['branch_id']));
+  if ($role === 'client') return array_values(array_filter($orders, function ($o) { return (int)$o['client_id'] === DEMO_CLIENT_ID; }));
+  if ($role === 'mechanic') return array_values(array_filter($orders, function ($o) use ($u) { return (int)$o['mechanic_id'] === (int)$u['id']; }));
+  if ($role === 'manager') return array_values(array_filter($orders, function ($o) use ($u) { return (int)$o['branch_id'] === (int)$u['branch_id']; }));
   return $orders;
 }
 
 function scoped_parts($u)
 {
   $parts = db_all('parts');
-  if ((int)$u['branch_id'] > 0) return array_values(array_filter($parts, fn($p) => (int)$p['branch_id'] === (int)$u['branch_id']));
+  if ((int)$u['branch_id'] > 0) return array_values(array_filter($parts, function ($p) use ($u) { return (int)$p['branch_id'] === (int)$u['branch_id']; }));
   return $parts;
 }
 

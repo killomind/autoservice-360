@@ -3,11 +3,11 @@ $u = current_user();
 $role = $u['role'];
 
 if ($role === 'client') {
-  $cars = array_values(array_filter(db_all('cars'), fn($car) => (int)$car['client_id'] === DEMO_CLIENT_ID));
+  $cars = array_values(array_filter(db_all('cars'), function ($car) { return (int)$car['client_id'] === DEMO_CLIENT_ID; }));
 } else {
   $cars = db_all('cars');
 }
-usort($cars, fn($a, $b) => strcmp($a['brand'] . $a['model'], $b['brand'] . $b['model']));
+usort($cars, function ($a, $b) { return strcmp($a['brand'] . $a['model'], $b['brand'] . $b['model']); });
 $orders = db_all('orders');
 ?>
 <div class="panel">
@@ -15,7 +15,7 @@ $orders = db_all('orders');
   <table>
     <tr><th>Авто</th><th>Год</th><th>Госномер</th><th>VIN</th><th>Владелец</th><th></th></tr>
     <?php foreach ($cars as $car): ?>
-      <?php $owner = db_find('clients', $car['client_id']); $hist = array_values(array_filter($orders, fn($o) => (int)$o['car_id'] === (int)$car['id'])); ?>
+      <?php $owner = db_find('clients', $car['client_id']); $hist = array_values(array_filter($orders, function ($o) use ($car) { return (int)$o['car_id'] === (int)$car['id']; })); ?>
       <tr>
         <td><?= esc($car['brand'] . ' ' . $car['model']) ?></td>
         <td><?= $car['year'] ?></td>

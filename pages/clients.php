@@ -6,8 +6,8 @@ $cars = db_all('cars');
 
 $rows = [];
 foreach ($clients as $c) {
-  $cc = count(array_filter($cars, fn($x) => (int)$x['client_id'] === (int)$c['id']));
-  $co = count(array_filter($orders, fn($x) => (int)$x['client_id'] === (int)$c['id']));
+  $cc = count(array_filter($cars, function ($x) use ($c) { return (int)$x['client_id'] === (int)$c['id']; }));
+  $co = count(array_filter($orders, function ($x) use ($c) { return (int)$x['client_id'] === (int)$c['id']; }));
   $rows[] = ['client' => $c, 'cars' => $cc, 'orders' => $co];
 }
 ?>

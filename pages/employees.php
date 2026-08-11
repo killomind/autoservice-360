@@ -1,7 +1,7 @@
 <?php
 $u = current_user();
 $users = db_all('users');
-if ($u['role'] === 'manager') $users = array_values(array_filter($users, fn($x) => (int)$x['branch_id'] === (int)$u['branch_id']));
+if ($u['role'] === 'manager') $users = array_values(array_filter($users, function ($x) use ($u) { return (int)$x['branch_id'] === (int)$u['branch_id']; }));
 ?>
 <div class="panel">
   <div class="panel-head"><h2>Сотрудники</h2></div>

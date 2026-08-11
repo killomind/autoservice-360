@@ -14,11 +14,11 @@ $filtered = array_filter($orders, function ($o) use ($fStatus, $fBranch, $fFrom,
   if ($fTo && $o['date'] > $fTo) return false;
   return true;
 });
-usort($filtered, fn($a, $b) => strcmp($b['created_at'], $a['created_at']));
+usort($filtered, function ($a, $b) { return strcmp($b['created_at'], $a['created_at']); });
 
 function qs($extra = [])
 {
-  $p = array_merge(['page' => 'orders'], array_filter(['f_status' => $_GET['f_status'] ?? '', 'f_branch' => $_GET['f_branch'] ?? '', 'f_from' => $_GET['f_from'] ?? '', 'f_to' => $_GET['f_to'] ?? ''], fn($v) => $v !== ''), $extra);
+  $p = array_merge(['page' => 'orders'], array_filter(['f_status' => $_GET['f_status'] ?? '', 'f_branch' => $_GET['f_branch'] ?? '', 'f_from' => $_GET['f_from'] ?? '', 'f_to' => $_GET['f_to'] ?? ''], function ($v) { return $v !== ''; }), $extra);
   return 'index.php?' . http_build_query($p);
 }
 ?>

@@ -11,7 +11,7 @@ $bookTime = isset($_GET['time']) ? preg_replace('/[^0-9:]/', '', $_GET['time']) 
 
 $branches = db_all('branches');
 $orders = db_all('orders');
-$booked = array_filter($orders, fn($o) => $o['date'] === $date && (int)$o['branch_id'] === $branch && !in_array($o['status'], ['cancelled', 'issued'], true));
+$booked = array_filter($orders, function ($o) use ($date, $branch) { return $o['date'] === $date && (int)$o['branch_id'] === $branch && !in_array($o['status'], ['cancelled', 'issued'], true); });
 $slots = [];
 for ($h = 9; $h <= 19; $h++) {
   $t = str_pad($h, 2, '0', STR_PAD_LEFT) . ':00';
@@ -21,7 +21,7 @@ for ($h = 9; $h <= 19; $h++) {
 }
 
 $myCars = [];
-if ($role === 'client') $myCars = array_values(array_filter(db_all('cars'), fn($car) => (int)$car['client_id'] === DEMO_CLIENT_ID));
+if ($role === 'client') $myCars = array_values(array_filter(db_all('cars'), function ($car) { return (int)$car['client_id'] === DEMO_CLIENT_ID; }));
 ?>
 <div class="panel">
   <div class="panel-head"><h2>Календарь записи</h2></div>

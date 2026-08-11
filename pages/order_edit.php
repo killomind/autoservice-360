@@ -17,9 +17,9 @@ $branches = db_all('branches');
 $clients = db_all('clients');
 $cars = db_all('cars');
 $services = db_all('services');
-$parts = array_values(array_filter(db_all('parts'), fn($p) => (int)$p['branch_id'] === $defBranch));
+$parts = array_values(array_filter(db_all('parts'), function ($p) use ($defBranch) { return (int)$p['branch_id'] === $defBranch; }));
 
-$selServices = $o ? array_map(fn($s) => (int)$s['id'], $o['services']) : [];
+$selServices = $o ? array_map(function ($s) { return (int)$s['id']; }, $o['services']) : [];
 $selParts = $o ? $o['parts'] : [];
 
 $cats = [];
